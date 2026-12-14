@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory text-charcoal font-sans antialiased; font-feature-settings: "ss01", "cv11"; }
+  h1, h2, h3, h4 { @apply font-display text-forest-900; font-optical-sizing: auto; }
+  ::selection { @apply bg-gold-300/60 text-forest-900; }
+  :focus-visible { @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ivory; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .eyebrow { @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-eyebrow text-olive-700; }
+  .eyebrow::before { content: ""; @apply h-px w-8 bg-gold; }
+  .eyebrow-light { @apply text-gold-300; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-forest text-ivory hover:bg-forest-900 shadow-[0_8px_24px_-12px_rgba(31,58,43,0.6)]; }
+  .btn-gold { @apply btn bg-gold text-forest-900 hover:bg-gold-300; }
+  .btn-outline { @apply btn border border-forest/25 text-forest hover:border-forest hover:bg-forest hover:text-ivory; }
+  .btn-ghost-light { @apply btn border border-ivory/30 text-ivory hover:bg-ivory hover:text-forest-900; }
+  .link-arrow { @apply inline-flex items-center gap-2 text-sm font-semibold text-forest underline-offset-[6px] decoration-gold/60 hover:underline; }
+  .section { @apply py-20 md:py-28; }
+  .field { @apply w-full rounded-xl border border-sand-300 bg-white/80 px-4 py-3 text-[0.95rem] text-charcoal placeholder:text-charcoal-400 transition focus:border-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/15; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-charcoal-600; }
+  .grain { background-image: radial-gradient(rgba(31,58,43,0.05) 1px, transparent 1px); background-size: 4px 4px; }
+}
+
+/* Long-form article typography */
+.article h2 { @apply mt-12 mb-4 font-display text-2xl md:text-[1.75rem] leading-tight text-forest-900; }
+.article p { @apply mb-5 text-[1.075rem] leading-[1.85] text-charcoal-600; }
+.article a { @apply font-medium text-forest underline decoration-gold/60 underline-offset-4 hover:decoration-forest; }
+.article strong { @apply font-semibold text-charcoal; }
+.article ul, .article ol { @apply mb-6 ml-6 space-y-2 text-[1.05rem] leading-relaxed text-charcoal-600; }
+.article ul { @apply list-disc marker:text-gold; }
+.article ol { @apply list-decimal marker:text-gold; }
+.article table { @apply my-6 w-full border-collapse text-sm; }
+.article td, .article th { @apply border border-sand-300 px-3 py-2 text-left; }
